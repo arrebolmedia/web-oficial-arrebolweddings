@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noimageindex">
+<meta name="description" content="Propuesta de rediseño de la página de inicio de Verónica De Lio Weddings &amp; Events, preparada por Arrebol Weddings.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arrebol Weddings">
+<meta property="og:title" content="Verónica De Lio Weddings &amp; Events · Propuesta de página de inicio">
+<meta property="og:description" content="Una idea de cómo podría verse la nueva página de inicio de Verónica De Lio Weddings &amp; Events.">
+<meta property="og:url" content="https://arrebolweddings.com/propuestas/veronica-de-lio/">
+<meta property="og:image" content="https://arrebolweddings.com/propuestas/veronica-de-lio/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#FBF8F2">
+<link rel="icon" href="/icon.png">
+<title>Verónica De Lio Weddings &amp; Events · Propuesta de página de inicio · Arrebol Weddings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Spinnaker&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<style>
+/*
+  Sistema de diseño de la propuesta
+  Paleta (sale del logo y de los colores que ya usa veronicadelio.com):
+    negro #0B0B0B (encabezado, cierre y pie) · dorado #DBA439 (el de sus menús y su logo) · crema #FBF8F2 (papel)
+    dorado profundo (derivado del dorado, texto pequeño sobre crema) · línea derivada de la tinta
+  Tipografía: Marcellus (display, sobria y clásica como "VERÓNICA DE LIO") + Spinnaker (la tipografía que ya usa su sitio).
+  Escala: cuerpo 17px · titulares con clamp() · líneas de 60 a 70 caracteres.
+  Radio 0, sombra solo en el botón de WhatsApp. Un solo momento de movimiento: la entrada del hero.
+*/
+:root{
+  --paper:#FBF8F2; --ink:#0B0B0B; --accent:#DBA439; --night:#0B0B0B; --night-rgb:11,11,11;
+  --paper2:#fff;
+  --soft:color-mix(in srgb, var(--ink) 78%, var(--paper));
+  --line:color-mix(in srgb, var(--ink) 16%, var(--paper));
+  --accent-deep:color-mix(in srgb, var(--accent) 55%, var(--ink));
+  --display:"Marcellus", "Trajan Pro", Georgia, serif;
+  --body:"Spinnaker", "Helvetica Neue", Arial, sans-serif;
+  --dw:400; --rb:0px; --ri:0px; --sh:0 8px 24px rgba(0,0,0,.28);
+  --hero-pos:50% 50%; --logo-h:78px; --flogo-h:104px;
+  --pad:max(20px, env(safe-area-inset-left, 0px));
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;font-weight:400}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
+.dark :focus-visible,.closing :focus-visible,.foot :focus-visible,.strip :focus-visible,.hero :focus-visible{outline-color:var(--accent)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--pad);padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+
+/* Franja de la propuesta */
+.strip{background:var(--night);color:rgba(255,255,255,.82);font-size:13px;letter-spacing:.02em;text-align:center;padding:9px var(--pad);border-bottom:1px solid rgba(255,255,255,.1)}
+.strip a{color:#fff;text-underline-offset:3px}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb, var(--paper) 94%, transparent);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top.dark{background:rgba(var(--night-rgb),.96);color:var(--paper)}
+.top.dark.scrolled{border-bottom-color:rgba(255,255,255,.16)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo{display:flex;align-items:center}
+.logo img,.logo svg{height:var(--logo-h);width:auto}
+.nav{display:flex;align-items:center;gap:34px;font-size:14px;letter-spacing:.04em}
+.nav a:not(.btn){text-decoration:none;padding:10px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:not(.btn):hover{border-bottom-color:currentColor}
+.lang{display:flex;gap:2px;font-size:13px}
+.lang button{font:inherit;background:none;border:0;padding:10px 6px;min-width:36px;min-height:44px;cursor:pointer;color:inherit;opacity:.72}
+.lang button[aria-pressed="true"]{opacity:1;text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:.04em;text-decoration:none;border:1px solid var(--ink);border-radius:var(--rb);color:var(--ink);background:transparent;transition:background-color .25s,color .25s,border-color .25s;text-align:center}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.btn.light{border-color:#fff;color:#fff}
+.btn.light:hover{background:#fff;color:var(--night)}
+.top.dark .btn{border-color:var(--paper);color:var(--paper)}
+.top.dark .btn:hover{background:var(--paper);color:var(--night)}
+.menu{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100svh - 84px - 36px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,50% 50%);transform:scale(1.04);animation:settle 2.4s cubic-bezier(.2,.6,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(var(--night-rgb),.80) 0%, rgba(var(--night-rgb),.44) 40%, rgba(var(--night-rgb),.14) 70%),linear-gradient(to right, rgba(var(--night-rgb),.45) 0%, rgba(var(--night-rgb),0) 60%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(42px,5.6vw,86px);max-width:15ch;letter-spacing:-.01em;opacity:0;animation:rise 1.2s .35s ease forwards}
+.hero p{max-width:54ch;font-size:clamp(17px,1.5vw,19px);margin-top:24px;color:rgba(255,255,255,.92);opacity:0;animation:rise 1.2s .6s ease forwards}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;opacity:0;animation:rise 1.2s .8s ease forwards}
+.hero .btn.solid{background:#fff;color:var(--night);border-color:#fff}
+.hero .btn.solid:hover{background:transparent;color:#fff}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Datos */
+.facts{border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.facts li{padding:34px 0;display:flex;flex-direction:column;gap:4px}
+.facts li+li{border-left:1px solid var(--line);padding-left:clamp(20px,4vw,56px)}
+.facts b{font-family:var(--display);font-weight:var(--dw);font-size:clamp(26px,3vw,38px);line-height:1.12}
+.facts span{color:var(--soft);font-size:15px}
+
+/* Secciones */
+section{padding:clamp(72px,10vw,140px) 0}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,7vw,110px);align-items:center}
+.split.rev{grid-template-columns:7fr 5fr}
+.h2{font-size:clamp(34px,4.4vw,60px);letter-spacing:-.005em}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.65;color:var(--soft);max-width:58ch;margin-top:26px}
+.body p+p{margin-top:16px}
+.body{margin-top:26px;color:var(--soft);max-width:60ch}
+.sign{font-family:var(--display);font-size:26px;margin-top:22px;color:var(--ink)}
+.press{margin-top:26px;font-size:14px;color:var(--soft);letter-spacing:.02em}
+.press a{text-underline-offset:3px}
+
+/* Servicios */
+.services{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.services li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.services li span{font-family:var(--display);font-size:clamp(20px,1.9vw,25px)}
+.services li small{font-size:14px;color:var(--accent-deep);text-align:right;max-width:30ch}
+.photo{position:relative}
+.photo img{width:100%;object-fit:cover;border-radius:var(--ri)}
+
+/* Galería masonry como la de arrebolweddings.com (1, 2 o 3 columnas; vertical 4:5, horizontal 3:2; sin pies de foto) */
+.weddings{background:var(--paper2)}
+.m-head{text-align:center;margin:0 auto clamp(40px,5vw,56px);max-width:760px}
+.m-head .lead{margin:20px auto 0}
+.masonry{columns:3;column-gap:16px}
+.masonry.js{columns:auto;display:flex;gap:16px;align-items:flex-start}
+.m-col{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.m-item{margin:0 0 16px;break-inside:avoid;background:var(--line);border-radius:var(--ri);overflow:hidden}
+.masonry.js .m-item{margin:0}
+.m-item img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.m-item.v img{aspect-ratio:4/5}
+.m-more{text-align:center;margin-top:clamp(40px,5vw,56px)}
+/* Entrada como FadeIn de arrebolweddings.com: opacidad de 0 a 1 en 700 ms, una sola vez, 50 ms de retraso por foto */
+.masonry.fade .m-item{opacity:0;transition:opacity .7s ease;background:transparent}
+.masonry.fade .m-item.in{opacity:1}
+
+/* Tarjetas (colecciones, servicios en bloque) */
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(20px,3vw,40px);margin-top:clamp(36px,5vw,60px)}
+.card{border:1px solid var(--line);border-radius:var(--ri);padding:clamp(26px,3.2vw,48px);background:var(--paper)}
+.card i{font-style:normal;font-size:13px;color:var(--accent-deep);letter-spacing:.08em}
+.card h3{font-size:clamp(26px,2.6vw,36px);margin:8px 0 6px}
+.card p.sub{color:var(--soft);font-size:16px}
+.card ul{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid var(--line)}
+.card li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;color:var(--soft)}
+.tags{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin:28px 0 0;padding:0}
+.tags li{padding:8px 16px;border:1px solid var(--line);border-radius:var(--rb);font-size:15px;color:var(--soft);background:var(--paper)}
+
+/* Pasos */
+.steps{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(var(--cols,4),1fr);gap:0;border-top:1px solid var(--ink)}
+.steps li{padding:28px clamp(16px,2vw,28px) 0 0}
+.steps li+li{padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--line)}
+.steps i{font-style:normal;font-size:13px;color:var(--accent-deep);letter-spacing:.06em}
+.steps h3{font-size:clamp(24px,2.3vw,31px);margin:10px 0 12px}
+.steps p{color:var(--soft);font-size:16px}
+
+/* Testimonio (el que ya publica su sitio) */
+.quote{max-width:70ch;margin:0 auto;text-align:center}
+.quote blockquote{margin:0;font-family:var(--display);font-size:clamp(21px,2.1vw,28px);line-height:1.5}
+.quote figcaption{margin-top:22px;font-size:14px;color:var(--soft);letter-spacing:.04em}
+
+/* Cierre */
+.closing{background:var(--night);color:#ECEBE4}
+.closing .h2{max-width:14ch}
+.closing .lead{color:rgba(255,255,255,.8)}
+.closing .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.closing .btn.solid{background:var(--paper);color:var(--night);border-color:var(--paper)}
+.closing .btn.solid:hover{background:transparent;color:var(--paper)}
+.closing .note{margin-top:22px;font-size:14px;color:rgba(255,255,255,.7)}
+.closing .photo img{aspect-ratio:4/5}
+
+/* Pie */
+.foot{background:var(--night);color:rgba(255,255,255,.76);font-size:14px;border-top:1px solid rgba(255,255,255,.14);padding-bottom:72px;padding-top:0}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px;padding-top:56px;padding-bottom:40px}
+.foot .flogo img,.foot .flogo svg{height:var(--flogo-h);width:auto}
+.foot h4{font-family:var(--body);font-weight:500;font-size:13px;letter-spacing:.06em;color:#fff;margin:0 0 12px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot p+p{margin-top:4px}
+.foot .legal{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;font-size:13px}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:14px;font-weight:500;padding:0 18px;min-height:48px;border-radius:var(--rb);box-shadow:var(--sh)}
+.wa svg{width:20px;height:20px;fill:currentColor}
+
+@media (max-width:1023px){
+  .masonry{columns:2}
+  .nav .links{display:none}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;letter-spacing:.04em}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu nav{position:absolute;right:0;top:52px;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:var(--ri);padding:10px 22px;display:flex;flex-direction:column;min-width:210px}
+  .menu nav a{text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu nav a:last-child{border-bottom:0}
+  .split,.split.rev{grid-template-columns:1fr}
+  .split.rev .photo{order:2}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .steps.c3{grid-template-columns:1fr}
+  .steps.c3 li,.steps.c3 li+li{padding:24px 0 0;border-left:0}
+  .steps.c3 li+li{border-top:1px solid var(--line);margin-top:8px}
+  .cards{grid-template-columns:1fr}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .masonry{columns:1}
+  .top .wrap{height:72px}
+  .logo img,.logo svg{height:calc(var(--logo-h) * .84)}
+  .nav{gap:10px}
+  .nav .btn{display:none}
+  .hero{min-height:calc(88svh - 72px)}
+  .hero::after{background:linear-gradient(to top, rgba(var(--night-rgb),.84) 0%, rgba(var(--night-rgb),.58) 55%, rgba(var(--night-rgb),.22) 85%)}
+  .facts ul{grid-template-columns:1fr}
+  .facts li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .facts li{padding:20px 0}
+  .strip{font-size:12px;line-height:1.5;padding:8px var(--pad)}
+  .strip .long{display:none}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:24px 0 0;border-left:0}
+  .steps li+li{border-top:1px solid var(--line);margin-top:8px}
+  .services li{flex-direction:column;gap:2px}
+  .services li small{text-align:left;max-width:none}
+  .foot .wrap{grid-template-columns:1fr}
+  .wa span{display:none}
+  .wa{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.hero h1,.hero p,.hero .actions{animation:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .masonry.fade .m-item{opacity:1;transition:none}
+}
+
+
+/* Detalles de marca: Spinnaker solo tiene peso 400; navegación dorada sobre negro como en su sitio actual */
+.btn,.wa,.foot h4{font-weight:400}
+.top.dark .nav a:not(.btn){color:var(--accent)}
+.top.dark .btn{border-color:var(--accent);color:var(--accent)}
+.top.dark .btn:hover{background:var(--accent);color:var(--night)}
+.top.dark .menu summary{color:var(--accent)}
+.hero h1,.closing .h2{text-transform:none}
+.sub-h{font-size:clamp(24px,2.4vw,32px);margin-top:clamp(48px,6vw,80px)}
+
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <span>Propuesta de página de inicio para Verónica De Lio<span class="long"> Weddings &amp; Events</span>, preparada por</span>
+  <a href="https://arrebolweddings.com/" target="_blank" rel="noopener">Arrebol Weddings</a>
+</div>
+
+<header class="top dark" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Verónica De Lio Weddings &amp; Events, inicio"><img src="img/logo-vdl.png" alt="Verónica De Lio Weddings &amp; Events" width="360" height="278"></a>
+    <div class="nav">
+      <a class="links" href="#nosotros">Nosotros</a><a class="links" href="#galeria">Galería</a><a class="links" href="#servicios">Servicios</a><a class="links" href="#contacto">Contacto</a>
+      
+      <a class="btn" href="#contacto">Platícanos de tu evento</a>
+      <details class="menu">
+        <summary>Menú</summary>
+        <nav aria-label="Menú">
+          <a href="#nosotros">Nosotros</a><a href="#galeria">Galería</a><a href="#servicios">Servicios</a><a href="#contacto">Contacto</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero" style="padding:0">
+  <img src="img/hero.webp" alt="Patio con arcos iluminado con luces colgantes y montado para una boda" width="1920" height="1080" fetchpriority="high">
+  <div class="wrap">
+    <h1>Tus deseos se harán realidad</h1>
+    <p>Planeamos el evento a tu medida, tú solo disfrutarás del gran día.</p>
+    <div class="actions"><a class="btn solid" href="#contacto">Platícanos de tu evento</a><a class="btn light" href="#galeria">Ver galería</a></div>
+  </div>
+</section>
+
+<div class="facts"><div class="wrap"><ul><li><b>20 años</b><span>de experiencia planificando eventos</span></li><li><b>Bodas, sociales y corporativos</b><span>con un equipo muy capacitado</span></li><li><b>A tu medida</b><span>atención personalizada de principio a fin</span></li></ul></div></div>
+
+<section id="nosotros">
+  <div class="wrap split rev">
+    <div>
+      <h2 class="h2">Cada detalle, de principio a fin</h2>
+      <p class="lead">Planificamos, coordinamos y producimos bodas, eventos sociales y eventos corporativos.</p>
+      <div class="body">
+        <p>Con 20 años de experiencia y un equipo muy capacitado, cuidamos cada detalle para que tengas el evento que imaginas.</p>
+        <p>Queremos que vivas un día mágico, único e inolvidable, con atención personalizada y el mejor servicio.</p>
+      </div>
+      <p class="sign">Verónica De Lio</p>
+      <p class="press">Directora de Verónica De Lio Weddings &amp; Events</p>
+    </div>
+    <div class="photo">
+      <img src="img/nosotros.webp" alt="Silueta de los novios abrazados frente al mar al atardecer" width="789" height="986" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section id="servicios">
+  <div class="wrap">
+    <div class="split">
+      <div>
+        <h2 class="h2">Todo lo que tu evento necesita</h2>
+        <p class="lead">Diseñamos un concepto único para cada cliente y nos encargamos de la organización, para que disfrutes tu día más importante.</p>
+      </div>
+      <ul class="services" aria-label="Servicios"><li><span>DJ, audio, iluminación y deco</span><small>DJs, orquestas, violines, sopranos, sonido de alta gama, luces LED y ambientación</small></li><li><span>Alimentos y bebidas</span><small>banquetes a la medida, mesas de postres, dulces y quesos, estaciones de bebidas</small></li><li><span>Producción general</span><small>coordinación y apoyo el día del evento, ceremonias civiles y religiosas, recepciones</small></li><li><span>Video y foto</span><small>fotógrafos de distintos estilos, video de alta calidad, tomas aéreas y edición</small></li></ul>
+    </div>
+    <h3 class="sub-h">También nos encargamos de</h3>
+    <ul class="tags"><li>Salones, jardines y playas</li><li>Documentación civil y religiosa</li><li>Banquetes</li><li>Flores</li><li>Invitaciones</li><li>Música, audio e iluminación</li><li>Mesas de dulces</li><li>Mobiliario</li><li>Video y fotografía</li><li>Renta de autos</li><li>Souvenirs</li><li>Vestido, trajes y accesorios</li><li>Maquillaje y peinado</li></ul>
+  </div>
+</section>
+
+<section class="weddings" id="galeria">
+  <div class="wrap">
+    <header class="m-head">
+      <h2 class="h2">Bodas y eventos</h2>
+      <p class="lead">Una muestra de bodas y eventos producidos por Verónica y su equipo, de la playa a los salones con arcos.</p>
+    </header>
+    <div class="masonry" id="masonry">
+      <figure class="m-item"><img src="img/atardecer-novios.webp" alt="Silueta de los novios abrazados frente al mar al atardecer" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/salon-mesas.webp" alt="Patio con arcos y mesas redondas montadas con centros de flores amarillas" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/ceremonia-playa.webp" alt="Ceremonia en la playa bajo un arco de madera y telas" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/novia-blanco-negro.webp" alt="La novia y el novio en blanco y negro frente a una cortina de luces colgantes" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/mesa-quesos.webp" alt="Mesa blanca de quesos, frutas y copas al aire libre bajo un árbol" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/letras-love.webp" alt="Letras luminosas LOVE sobre la arena de una playa de noche" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/orquideas-vestido.webp" alt="Ramo de orquídeas blancas junto al vestido de la novia" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/mesa-dulces.webp" alt="Mesa de dulces con flores rosas y naranjas" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/mesa-frutas.webp" alt="Mesa de frutas, quesos y tablas con luz cálida" width="1200" height="800" loading="lazy"></figure>
+    </div>
+    
+  </div>
+</section>
+
+<section class="closing" id="contacto">
+  <div class="wrap split rev">
+    <div>
+      <h2 class="h2">Platícanos de tu evento</h2>
+      <p class="lead">Cuéntanos qué imaginas y lo planeamos a tu medida.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://wa.me/525519245232" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn light" href="tel:+525562855155">Llamar al (55) 6285 5155</a>
+        <a class="btn light" href="mailto:hola@veronicadelio.com">Escribir un correo</a>
+      </div>
+      <p class="note">hola@veronicadelio.com</p>
+    </div>
+    <div class="photo">
+      <img src="img/cierre.webp" alt="Letras luminosas LOVE sobre la arena de una playa de noche" width="900" height="1125" loading="lazy">
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div class="flogo"><img src="img/logo-vdl.png" alt="Verónica De Lio Weddings &amp; Events" width="360" height="278" loading="lazy"><p style="margin-top:16px">Tus deseos se harán realidad.</p></div>
+    <div><h4>Contacto</h4><p><a href="mailto:hola@veronicadelio.com">hola@veronicadelio.com</a></p><p><a href="https://wa.me/525519245232" target="_blank" rel="noopener">WhatsApp 55 1924 5232</a></p><p><a href="tel:+525562855155">Tel. (55) 6285 5155</a></p></div>
+    <div><h4>Dirección</h4><p>Verónica De Lio Reciniello</p><p>Bodas, eventos sociales y corporativos</p></div>
+    <div><h4>Síguenos</h4><p><a href="https://www.instagram.com/veronicadelioweddingplanner/" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://www.facebook.com/VeronicaDeLioEvents/" target="_blank" rel="noopener">Facebook</a></p></div>
+    <div class="legal"><span>© 2026 Verónica De Lio Weddings &amp; Events</span><span>Propuesta de Arrebol Weddings</span></div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/525519245232" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.24 2.23 1.37.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.86.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+  <span>Escríbenos</span>
+</a>
+
+<script>
+(function(){
+  // Cambio de idioma ES/EN: guarda el texto en español y lo intercambia con data-en.
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.dataset.es = n.innerHTML; });
+  function setLang(l){
+    nodes.forEach(function(n){ n.innerHTML = l === 'en' ? n.dataset.en : n.dataset.es; });
+    document.documentElement.lang = l === 'en' ? 'en' : 'es-MX';
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
+  // Galería masonry: reparte las fotos en la columna más corta, como GalleryPreview de arrebolweddings.com.
+  var box = document.getElementById('masonry');
+  var items = Array.prototype.slice.call(box.querySelectorAll('.m-item'));
+  var current = 0;
+  function layout(){
+    var w = innerWidth, n = w < 768 ? 1 : (w < 1024 ? 2 : 3);
+    if (n === current) return; current = n;
+    box.classList.add('js'); box.innerHTML = '';
+    var cols = [], heights = [];
+    for (var i = 0; i < n; i++){ var c = document.createElement('div'); c.className = 'm-col'; box.appendChild(c); cols.push(c); heights.push(0); }
+    items.forEach(function(it){
+      var k = heights.indexOf(Math.min.apply(null, heights));
+      cols[k].appendChild(it); heights[k] += it.classList.contains('v') ? 1.25 : 0.667; // alto real: 4:5 y 3:2
+    });
+  }
+  layout(); addEventListener('resize', layout);
+  // Aparición al entrar en pantalla (threshold 0.1, una sola vez), como FadeIn de arrebolweddings.com.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    box.classList.add('fade');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        // Como en arrebolweddings.com, el fade arranca con la foto ya descargada (no sobre el cuadro vacío).
+        var fig = e.target, img = fig.querySelector('img');
+        var show = function(){ fig.classList.add('in'); };
+        if (img.complete && img.naturalWidth) show();
+        else { img.addEventListener('load', show, {once:true}); img.addEventListener('error', show, {once:true}); }
+      });
+    }, {threshold:0.1});
+    items.forEach(function(it, i){ it.style.transitionDelay = (i * 50) + 'ms'; io.observe(it); });
+  }
+  // Línea bajo el encabezado al hacer scroll.
+  var top = document.getElementById('top');
+  addEventListener('scroll', function(){ top.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+  // Cerrar el menú móvil al elegir una opción.
+  document.querySelectorAll('.menu nav a').forEach(function(a){ a.addEventListener('click', function(){ a.closest('details').open = false; }); });
+})();
+</script>
+</body>
+</html>

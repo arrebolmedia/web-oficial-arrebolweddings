@@ -1,0 +1,394 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noimageindex">
+<meta name="description" content="Propuesta de rediseño de la página de inicio de Blanco Olivo, preparada por Arrebol Weddings.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arrebol Weddings">
+<meta property="og:title" content="Blanco Olivo · Propuesta de página de inicio">
+<meta property="og:description" content="Una idea de cómo podría verse la nueva página de inicio de Blanco Olivo.">
+<meta property="og:url" content="https://arrebolweddings.com/propuestas/blanco-olivo/">
+<meta property="og:image" content="https://arrebolweddings.com/propuestas/blanco-olivo/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F6F8F5">
+<link rel="icon" href="/icon.png">
+<title>Blanco Olivo · Propuesta de página de inicio · Arrebol Weddings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<style>
+/*
+  Sistema de diseño de la propuesta
+  Paleta (sale de blancoolivo.com: verde olivo #536942, amarillo #FFD936 y el fondo claro #F6F8F5):
+    papel #F6F8F5 · tinta #1E2619 (verde casi negro, para texto y secciones oscuras)
+    olivo #536942 (color de marca, botones y acentos) · oro #FFD936 (solo sobre fondos oscuros)
+    texto suave #4C5646 (texto pequeño sobre papel) · línea #D9DFD3
+  Tipografía: DM Serif Display (titulares) + Work Sans (cuerpo). Las dos ya las usa blancoolivo.com.
+  Escala: cuerpo 17px · titulares con clamp() · líneas de 60 a 70 caracteres.
+  Radio 4px, sin sombras (solo el botón de WhatsApp). Un solo momento de movimiento: la entrada del hero.
+*/
+:root{
+  --paper:#F6F8F5; --ink:#1E2619; --soft:#4C5646; --olive:#536942; --gold:#FFD936;
+  --line:#D9DFD3; --line-dark:rgba(246,248,245,.18); --white:#fff;
+  --radius:4px;
+  --display:"DM Serif Display", "Georgia", serif;
+  --body:"Work Sans", "Helvetica Neue", Arial, sans-serif;
+  --pad:max(20px, env(safe-area-inset-left, 0px));
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.7;font-weight:400}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--olive);outline-offset:3px}
+.hero :focus-visible,.closing :focus-visible,.foot :focus-visible,.strip :focus-visible,.wa:focus-visible{outline-color:var(--gold)}
+.wrap{max-width:1240px;margin:0 auto;padding-left:var(--pad);padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+
+/* Franja de la propuesta */
+.strip{background:var(--ink);color:#DDE3D8;font-size:13px;letter-spacing:.02em;text-align:center;padding:9px var(--pad)}
+.strip a{color:#fff;text-underline-offset:3px}
+.strip .short{display:none}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:20;background:rgba(246,248,245,.95);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo img{height:52px;width:auto}
+.nav{display:flex;align-items:center;gap:32px;font-size:15px;font-weight:500}
+.nav a:not(.btn){text-decoration:none;padding:10px 0;border-bottom:2px solid transparent;transition:border-color .2s}
+.nav a:not(.btn):hover{border-bottom-color:var(--olive)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;font-family:var(--body);font-size:15px;font-weight:600;text-decoration:none;border:2px solid var(--olive);border-radius:var(--radius);color:var(--olive);background:transparent;transition:background-color .25s,color .25s,border-color .25s}
+.btn:hover{background:var(--olive);color:#fff}
+.btn.solid{background:var(--olive);color:#fff}
+.btn.solid:hover{background:var(--ink);border-color:var(--ink)}
+.btn.light{border-color:#fff;color:#fff}
+.btn.light:hover{background:#fff;color:var(--ink)}
+.menu{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100svh - 84px - 36px);display:grid;align-items:end;overflow:hidden;color:#fff;background:var(--ink)}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 40%;transform:scale(1.04);animation:settle 2.4s cubic-bezier(.2,.6,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(22,28,18,.82) 0%, rgba(22,28,18,.45) 42%, rgba(22,28,18,.1) 72%),linear-gradient(to right, rgba(22,28,18,.72) 0%, rgba(22,28,18,.35) 40%, rgba(22,28,18,0) 68%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(42px,5.6vw,86px);max-width:14ch;opacity:0;animation:rise 1.2s .35s ease forwards}
+.hero p{max-width:54ch;font-size:clamp(17px,1.5vw,19px);margin-top:24px;color:rgba(255,255,255,.93);opacity:0;animation:rise 1.2s .6s ease forwards}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;opacity:0;animation:rise 1.2s .8s ease forwards}
+.hero .btn.solid{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.hero .btn.solid:hover{background:transparent;color:#fff;border-color:#fff}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Datos */
+.facts{border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.facts li{padding:34px 0;display:flex;flex-direction:column;gap:4px}
+.facts li+li{border-left:1px solid var(--line);padding-left:clamp(20px,4vw,56px)}
+.facts b{font-family:var(--display);font-weight:400;font-size:clamp(28px,3.2vw,40px);line-height:1.1;color:var(--olive)}
+.facts span{color:var(--soft);font-size:15px}
+
+/* Secciones */
+section{padding:clamp(72px,10vw,130px) 0}
+.split{display:grid;grid-template-columns:6fr 5fr;gap:clamp(36px,7vw,100px);align-items:center}
+.split.rev{grid-template-columns:5fr 6fr}
+.h2{font-size:clamp(36px,4.5vw,62px)}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.65;color:var(--soft);max-width:58ch;margin-top:24px}
+.body{margin-top:20px;color:var(--soft);max-width:60ch}
+.list{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.list li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.list li span{font-family:var(--display);font-size:clamp(21px,2vw,26px)}
+.list li small{font-size:14px;color:var(--soft);text-align:right}
+.photo img{width:100%;object-fit:cover;border-radius:var(--radius)}
+
+/* Servicios */
+.services{background:#fff}
+.s-head{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,80px);align-items:end}
+.sgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2vw,28px);margin-top:clamp(40px,5vw,64px)}
+.scard{display:flex;flex-direction:column;gap:10px;padding:30px 28px 28px;border:1px solid var(--line);border-radius:var(--radius);background:var(--paper);text-decoration:none;transition:border-color .2s,background-color .2s}
+.scard:hover{border-color:var(--olive);background:#fff}
+.scard i{font-style:normal;font-size:13px;font-weight:600;letter-spacing:.08em;color:var(--olive)}
+.scard h3{font-size:clamp(26px,2.4vw,32px)}
+.scard p{color:var(--soft);font-size:16px}
+.scard span{margin-top:auto;padding-top:14px;font-size:15px;font-weight:600;color:var(--olive)}
+
+/* Galería masonry (1, 2 o 3 columnas; vertical 4:5, horizontal 3:2; sin pies de foto) */
+.m-head{text-align:center;margin:0 auto clamp(40px,5vw,56px);max-width:760px}
+.m-head .lead{margin:20px auto 0}
+.masonry{columns:3;column-gap:16px}
+.masonry.js{columns:auto;display:flex;gap:16px;align-items:flex-start}
+.m-col{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.m-item{margin:0 0 16px;break-inside:avoid;background:#E6EBE1;border-radius:var(--radius);overflow:hidden}
+.masonry.js .m-item{margin:0}
+.m-item img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.m-item.v img{aspect-ratio:4/5}
+.m-more{text-align:center;margin-top:clamp(40px,5vw,56px)}
+/* Entrada con fade: opacidad de 0 a 1 en 700 ms, una sola vez, 50 ms de retraso por foto */
+.masonry.fade .m-item{opacity:0;transition:opacity .7s ease;background:transparent}
+.masonry.fade .m-item.in{opacity:1}
+
+/* Cierre */
+.closing{background:var(--ink);color:#ECF0E8}
+.closing .h2{max-width:14ch}
+.closing .lead{color:rgba(236,240,232,.82)}
+.closing .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.closing .btn.solid{background:var(--gold);border-color:var(--gold);color:var(--ink)}
+.closing .btn.solid:hover{background:transparent;color:var(--gold)}
+.closing .btn.light{border-color:rgba(236,240,232,.6)}
+.closing .note{margin-top:22px;font-size:15px;color:rgba(236,240,232,.75)}
+.closing .note a{text-underline-offset:3px}
+.closing img{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:var(--radius)}
+
+/* Pie */
+.foot{background:var(--ink);color:rgba(236,240,232,.75);font-size:14px;border-top:1px solid var(--line-dark);padding-bottom:72px}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px;padding-top:56px;padding-bottom:40px}
+.foot img{height:64px;width:auto}
+.foot h4{font-family:var(--body);font-weight:600;font-size:14px;color:#ECF0E8;margin:0 0 12px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.foot p+p{margin-top:4px}
+.foot .legal{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line-dark);padding-top:22px;font-size:13px}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--olive);color:#fff;border-radius:var(--radius);text-decoration:none;font-size:15px;font-weight:600;padding:0 18px;min-height:48px;box-shadow:0 8px 24px rgba(22,28,18,.25)}
+.wa svg{width:20px;height:20px;fill:currentColor}
+
+@media (max-width:1023px){
+  .masonry{columns:2}
+  .nav .links{display:none}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:15px;font-weight:500}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu nav{position:absolute;right:0;top:52px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 22px;display:flex;flex-direction:column;min-width:210px}
+  .menu nav a{text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu nav a:last-child{border-bottom:0}
+  .split,.split.rev{grid-template-columns:1fr}
+  .split.rev .photo{order:2}
+  .s-head{grid-template-columns:1fr}
+  .sgrid{grid-template-columns:1fr 1fr}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .masonry{columns:1}
+  .top .wrap{height:72px}
+  .logo img{height:44px}
+  .nav{gap:10px}
+  .nav .btn{display:none}
+  .hero{min-height:calc(88svh - 72px)}
+  .hero::after{background:linear-gradient(to top, rgba(22,28,18,.86) 0%, rgba(22,28,18,.58) 55%, rgba(22,28,18,.22) 85%)}
+  .facts ul{grid-template-columns:1fr}
+  .facts li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .facts li{padding:20px 0}
+  .strip{font-size:12px;line-height:1.5;padding:8px var(--pad)}
+  .strip .long{display:none}
+  .strip .short{display:inline}
+  .sgrid{grid-template-columns:1fr}
+  .list li{flex-direction:column;gap:2px}
+  .list li small{text-align:left}
+  .foot .wrap{grid-template-columns:1fr}
+  .wa span{display:none}
+  .wa{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.hero h1,.hero p,.hero .actions{animation:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .masonry.fade .m-item{opacity:1;transition:none}
+}
+</style>
+</head>
+<body>
+
+<div class="strip">
+  Propuesta de página de inicio para Blanco Olivo<span class="long">, preparada por</span><span class="short"> · </span>
+  <a href="https://arrebolweddings.com/" target="_blank" rel="noopener">Arrebol Weddings</a>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Blanco Olivo, inicio"><img src="img/logo-color.svg" alt="Blanco Olivo" width="266" height="95"></a>
+    <div class="nav">
+      <a class="links" href="#nosotros">Qué hacemos</a>
+      <a class="links" href="#servicios">Servicios</a>
+      <a class="links" href="#galeria">Galería</a>
+      <a class="btn solid" href="#contacto">Cotizar evento</a>
+      <details class="menu">
+        <summary>Menú</summary>
+        <nav aria-label="Menú">
+          <a href="#nosotros">Qué hacemos</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#galeria">Galería</a>
+          <a href="#contacto">Cotizar evento</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" style="padding:0">
+  <img src="img/hero.webp" alt="Los novios se miran sonriendo entre columnas blancas en un jardín" width="1308" height="736" fetchpriority="high">
+  <div class="wrap">
+    <h1>Tu boda en Morelos, sin preocupaciones</h1>
+    <p>Nos encargamos de todo, desde la logística hasta los detalles más pequeños, para que disfrutes tu día.</p>
+    <div class="actions">
+      <a class="btn solid" href="#contacto">Cotizar mi evento</a>
+      <a class="btn light" href="#servicios">Ver servicios</a>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <ul>
+      <li><b>Más de 15 años</b><span>organizando bodas y eventos sociales</span></li>
+      <li><b>Cuernavaca, Morelos</b><span>eventos en todo el estado</span></li>
+      <li><b>Un solo equipo</b><span>banquete, decoración, mobiliario y haciendas</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2">Una boda que refleje tu estilo</h2>
+      <p class="lead">Blanco Olivo se especializa en la ejecución de eventos sociales en el Estado de Morelos. Cada evento es único, y nuestro secreto es la atención a los detalles y, sobre todo, a nuestros clientes.</p>
+      <div class="body">
+        <p>Nuestros event planners planean, organizan y coordinan todo tipo de eventos, con la creatividad y el cuidado que cada celebración necesita.</p>
+      </div>
+      <ul class="list" aria-label="Eventos que organizamos">
+        <li><span>Bodas</span><small>nuestra especialidad</small></li>
+        <li><span>XV años</span><small>a tu medida</small></li>
+        <li><span>Bautizos</span><small>y otros eventos sociales</small></li>
+        <li><span>Eventos empresariales</span><small>con servicio integral</small></li>
+      </ul>
+    </div>
+    <div class="photo">
+      <img src="img/about.webp" alt="Mesa con centro de flores rosas, copas de cristal y vajilla con detalles dorados" width="900" height="1125" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="services" id="servicios">
+  <div class="wrap">
+    <div class="s-head">
+      <h2 class="h2">Servicios para tu día perfecto</h2>
+      <p class="lead" style="margin-top:0">Trabajamos contigo para crear una boda que refleje tu estilo y tu personalidad, desde la decoración hasta cada detalle.</p>
+    </div>
+    <div class="sgrid">
+      <a class="scard" href="https://blancoolivo.com/banquetes-para-boda/" target="_blank" rel="noopener"><i>01</i><h3>Banquete para bodas</h3><p>Una experiencia culinaria con nuestro banquete premium.</p><span>Conocer más</span></a>
+      <a class="scard" href="https://blancoolivo.com/wedding-planner/" target="_blank" rel="noopener"><i>02</i><h3>Wedding planner</h3><p>La experiencia nos avala como expertos en la organización de bodas.</p><span>Conocer más</span></a>
+      <a class="scard" href="https://blancoolivo.com/decoracion/" target="_blank" rel="noopener"><i>03</i><h3>Diseño y decoración</h3><p>Diseños personalizados que reflejan tu estilo, de las flores a los centros de mesa.</p><span>Conocer más</span></a>
+      <a class="scard" href="https://blancoolivo.com/jardines-y-haciendas/" target="_blank" rel="noopener"><i>04</i><h3>Jardines y haciendas</h3><p>Te ayudamos a elegir el escenario perfecto para tu boda.</p><span>Conocer más</span></a>
+      <a class="scard" href="https://blancoolivo.com/renta-de-mobiliario/" target="_blank" rel="noopener"><i>05</i><h3>Renta de mobiliario</h3><p>Mobiliario para todas las ocasiones.</p><span>Conocer más</span></a>
+      <a class="scard" href="https://blancoolivo.com/eventos-empresariales/" target="_blank" rel="noopener"><i>06</i><h3>Eventos empresariales</h3><p>Un servicio integral para llevar tu evento de empresa al siguiente nivel.</p><span>Conocer más</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="galeria">
+  <div class="wrap">
+    <header class="m-head">
+      <h2 class="h2">Momentos especiales, detalles encantadores.</h2>
+      <p class="lead">Una muestra de bodas, banquetes y montajes de Blanco Olivo.</p>
+    </header>
+    <div class="masonry" id="masonry">
+      <figure class="m-item v"><img src="img/plato.webp" alt="Plato de banquete sobre un cargador tallado, en mesa de madera" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/mesa-decoracion.webp" alt="Mesa larga con vajilla dorada y un centro de pampas y flores secas" width="1100" height="733" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/mobiliario-jardin.webp" alt="Mesas y sillas montadas bajo una carpa abierta al jardín" width="1100" height="733" loading="lazy"></figure>
+      <figure class="m-item v"><img src="img/bienvenida.webp" alt="Letrero de bienvenida de madera junto a una escalinata de piedra, con la carpa al fondo" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/tabla-quesos.webp" alt="Tabla de quesos y pan sobre madera, con luz cálida" width="1100" height="733" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/brindis.webp" alt="Los novios brindan con dos invitados durante la fiesta" width="1100" height="733" loading="lazy"></figure>
+    </div>
+    <div class="m-more"><a class="btn" href="https://blancoolivo.com/#galeria" target="_blank" rel="noopener">Ver más en el sitio</a></div>
+  </div>
+</section>
+
+<section class="closing" id="contacto">
+  <div class="wrap split rev">
+    <div>
+      <h2 class="h2">Cuéntanos de tu evento</h2>
+      <p class="lead">Dinos la fecha, a qué hora empieza y cuántos invitados serán. Con eso empezamos a cotizar.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://api.whatsapp.com/send?phone=5217772883285" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn light" href="mailto:juanm@blancoolivo.com">Escribirnos</a>
+        <a class="btn light" href="tel:+527772883285">Llamar</a>
+      </div>
+      <p class="note">Cuernavaca, Morelos · <a href="tel:+527772883285">777 288 3285</a> · <a href="mailto:juanm@blancoolivo.com">juanm@blancoolivo.com</a></p>
+    </div>
+    <div class="photo">
+      <img src="img/closing.webp" alt="Los novios bailan en blanco y negro bajo una carpa con cortinas" width="900" height="1125" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/isotipo-white.svg" alt="Blanco Olivo" width="88" height="89" loading="lazy"><p style="margin-top:16px">Bodas y eventos en Morelos.</p></div>
+    <div><h4>Contacto</h4><p>Cuernavaca, Morelos</p><p><a href="tel:+527772883285">+52 777 288 3285</a></p><p><a href="mailto:juanm@blancoolivo.com">juanm@blancoolivo.com</a></p></div>
+    <div><h4>Explorar</h4><p><a href="#servicios">Servicios</a></p><p><a href="#galeria">Galería</a></p><p><a href="#contacto">Cotizar evento</a></p></div>
+    <div><h4>Síguenos</h4><p><a href="https://www.instagram.com/blancoolivo_eventplanner" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://www.facebook.com/blancoolivoeventplanner" target="_blank" rel="noopener">Facebook</a></p></div>
+    <div class="legal">
+      <span>© 2026 Blanco Olivo</span>
+      <span>Dudas y sugerencias: <a href="tel:+527772883285">777 288 3285</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://api.whatsapp.com/send?phone=5217772883285" target="_blank" rel="noopener" aria-label="WhatsApp">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.24 2.23 1.37.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.86.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+  <span>Escríbenos</span>
+</a>
+
+<script>
+(function(){
+  // Galería masonry: reparte las fotos en la columna más corta.
+  var box = document.getElementById('masonry');
+  var items = Array.prototype.slice.call(box.querySelectorAll('.m-item'));
+  var current = 0;
+  function layout(){
+    var w = innerWidth, n = w < 768 ? 1 : (w < 1024 ? 2 : 3);
+    if (n === current) return; current = n;
+    box.classList.add('js'); box.innerHTML = '';
+    var cols = [], heights = [];
+    for (var i = 0; i < n; i++){ var c = document.createElement('div'); c.className = 'm-col'; box.appendChild(c); cols.push(c); heights.push(0); }
+    items.forEach(function(it){
+      var k = heights.indexOf(Math.min.apply(null, heights));
+      cols[k].appendChild(it); heights[k] += it.classList.contains('v') ? 1.25 : 0.667; // alto real: 4:5 y 3:2
+    });
+  }
+  layout(); addEventListener('resize', layout);
+  // Aparición al entrar en pantalla (threshold 0.1, una sola vez), con la foto ya descargada.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    box.classList.add('fade');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        var fig = e.target, img = fig.querySelector('img');
+        var show = function(){ fig.classList.add('in'); };
+        if (img.complete && img.naturalWidth) show();
+        else { img.addEventListener('load', show, {once:true}); img.addEventListener('error', show, {once:true}); }
+      });
+    }, {threshold:0.1});
+    items.forEach(function(it, i){ it.style.transitionDelay = (i * 50) + 'ms'; io.observe(it); });
+  }
+  // Línea bajo el encabezado al hacer scroll.
+  var top = document.getElementById('top');
+  addEventListener('scroll', function(){ top.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+  // Cerrar el menú móvil al elegir una opción.
+  document.querySelectorAll('.menu nav a').forEach(function(a){ a.addEventListener('click', function(){ a.closest('details').open = false; }); });
+})();
+</script>
+</body>
+</html>

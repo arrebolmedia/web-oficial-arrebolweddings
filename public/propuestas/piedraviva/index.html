@@ -1,0 +1,464 @@
+<!doctype html>
+<html lang="es-MX">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex">
+<meta name="googlebot" content="noindex, nofollow, noimageindex">
+<meta name="description" content="Propuesta de rediseño de la página de inicio de PiedraViva Tepoztlán, preparada por Arrebol Weddings.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Arrebol Weddings">
+<meta property="og:title" content="PiedraViva Tepoztlán · Propuesta de página de inicio">
+<meta property="og:description" content="Una idea de cómo podría verse la nueva página de inicio de PiedraViva Tepoztlán.">
+<meta property="og:url" content="https://arrebolweddings.com/propuestas/piedraviva/">
+<meta property="og:image" content="https://arrebolweddings.com/propuestas/piedraviva/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_MX">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#F5F3EE">
+<link rel="icon" href="/icon.png">
+<title>PiedraViva Tepoztlán · Propuesta de página de inicio · Arrebol Weddings</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Albert+Sans:wght@400;500;600&display=swap">
+<link rel="preload" as="image" href="img/hero.webp" fetchpriority="high">
+<style>
+/*
+  Sistema de diseño de la propuesta
+  Paleta (sale de las variables de color de piedravivatepoztlan.mx y de su logotipo):
+    papel #F5F3EE · tinta #25240A (el verde oliva casi negro del sitio) · oliva #8B8A4B (acento, solo en tamaños grandes)
+    oliva profundo #5E5D2A (texto pequeño sobre papel) · arena #DDDCB6 (líneas) · noche #1B1B08
+  Tipografía: Albert Sans (la que ya usa PiedraViva) para texto y Cormorant Garamond para titulares, que acompaña la línea fina del logotipo.
+  Escala: cuerpo 17px · titulares con clamp() · líneas de 60 a 70 caracteres.
+  Radio 0 (el sitio actual usa --radius 0) y sin sombras. Un solo momento de movimiento: la entrada del hero.
+*/
+:root{
+  --paper:#F5F3EE; --ink:#25240A; --soft:#4A4A2C; --accent:#8B8A4B; --accent-deep:#5E5D2A; --line:#DDDCB6;
+  --card:#FFFFFF; --ph:#E9E7D8; --paper-glass:rgba(245,243,238,.94);
+  --night:#1B1B08; --night-text:#D9D8B9; --night-ink:#EEEACD; --night-soft:#CFCDAA; --night-muted:#B9B78F;
+  --shade:27,27,8;
+  --display:"Cormorant Garamond", "Cormorant", Georgia, serif; --body:"Albert Sans", "Helvetica Neue", Arial, sans-serif; --dw:500;
+  --radius:0; --radius-pill:0; --shadow:none;
+  --logo-h:34px; --foot-logo-h:36px; --hero-pos:50% 50%; --cols:3;
+  --pad:max(20px, env(safe-area-inset-left, 0px));
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.75;font-weight:400}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--accent-deep);outline-offset:3px}
+.closing :focus-visible,.foot :focus-visible,.strip :focus-visible,.hero :focus-visible{outline-color:#fff}
+.wrap{max-width:1280px;margin:0 auto;padding-left:var(--pad);padding-right:max(20px, env(safe-area-inset-right, 0px))}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.08;margin:0;text-wrap:balance}
+p{margin:0;text-wrap:pretty}
+
+/* Franja de la propuesta */
+.strip{background:var(--night);color:var(--night-text);font-size:13px;letter-spacing:.02em;text-align:center;padding:9px var(--pad)}
+.strip a{color:#fff;text-underline-offset:3px}
+
+/* Encabezado */
+.top{position:sticky;top:0;z-index:20;background:var(--paper-glass);backdrop-filter:saturate(1.2) blur(8px);-webkit-backdrop-filter:saturate(1.2) blur(8px);border-bottom:1px solid transparent;transition:border-color .3s}
+.top.scrolled{border-bottom-color:var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:84px}
+.logo{text-decoration:none}
+.logo img{height:var(--logo-h);width:auto}
+.logo .word{font-family:var(--display);font-size:28px;line-height:1;text-decoration:none;display:block}
+.logo .word small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:5px;color:var(--soft)}
+.nav{display:flex;align-items:center;gap:30px;font-size:14px;letter-spacing:.04em}
+.nav a:not(.btn){text-decoration:none;padding:10px 0;border-bottom:1px solid transparent;transition:border-color .2s}
+.nav a:not(.btn):hover{border-bottom-color:var(--ink)}
+.lang{display:flex;gap:2px;font-size:13px}
+.lang button{font:inherit;background:none;border:0;padding:10px 6px;min-width:36px;min-height:44px;cursor:pointer;color:var(--soft)}
+.lang button[aria-pressed="true"]{color:var(--ink);text-decoration:underline;text-underline-offset:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 26px;font-family:var(--body);font-size:14px;font-weight:600;letter-spacing:.04em;text-decoration:none;border:1px solid var(--ink);border-radius:var(--radius);color:var(--ink);background:transparent;transition:background-color .25s,color .25s}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.solid{background:var(--ink);color:var(--paper)}
+.btn.solid:hover{background:transparent;color:var(--ink)}
+.btn.light{border-color:#fff;color:#fff}
+.btn.light:hover{background:#fff;color:var(--night)}
+.menu{display:none}
+
+/* Hero */
+.hero{position:relative;min-height:calc(100svh - 84px - 36px);display:grid;align-items:end;overflow:hidden;color:#fff}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--hero-pos,50% 55%);transform:scale(1.04);animation:settle 2.4s cubic-bezier(.2,.6,.2,1) forwards}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(to top, rgba(var(--shade),.80) 0%, rgba(var(--shade),.44) 42%, rgba(var(--shade),.14) 72%),linear-gradient(to right, rgba(var(--shade),.45) 0%, rgba(var(--shade),0) 60%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px,7vw,88px)}
+.hero h1{font-size:clamp(42px,5.6vw,88px);max-width:15ch;letter-spacing:-.01em;opacity:0;animation:rise 1.2s .35s ease forwards}
+.hero p{max-width:54ch;font-size:clamp(17px,1.5vw,19px);margin-top:24px;color:rgba(255,255,255,.92);opacity:0;animation:rise 1.2s .6s ease forwards}
+.hero .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:34px;opacity:0;animation:rise 1.2s .8s ease forwards}
+.hero .btn.solid{background:#fff;color:var(--night);border-color:#fff}
+.hero .btn.solid:hover{background:transparent;color:#fff}
+@keyframes settle{to{transform:scale(1)}}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* Datos */
+.facts{border-bottom:1px solid var(--line)}
+.facts ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr)}
+.facts li{padding:34px 0;display:flex;flex-direction:column;gap:4px}
+.facts li+li{border-left:1px solid var(--line);padding-left:clamp(20px,4vw,56px)}
+.facts b{font-family:var(--display);font-weight:var(--dw);font-size:clamp(28px,3.2vw,40px);line-height:1.1}
+.facts span{color:var(--soft);font-size:15px}
+
+/* Secciones */
+section{padding:clamp(72px,10vw,140px) 0}
+.split{display:grid;grid-template-columns:5fr 7fr;gap:clamp(36px,7vw,110px);align-items:center}
+.split.rev{grid-template-columns:7fr 5fr}
+.h2{font-size:clamp(36px,4.6vw,64px);letter-spacing:-.005em}
+.lead{font-size:clamp(18px,1.6vw,21px);line-height:1.65;color:var(--soft);max-width:58ch;margin-top:26px}
+.body p+p{margin-top:16px}
+.body{margin-top:26px;color:var(--soft);max-width:60ch}
+
+/* Servicios */
+.services{list-style:none;margin:34px 0 0;padding:0;border-top:1px solid var(--line)}
+.services li{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:15px 0;border-bottom:1px solid var(--line)}
+.services li span{font-family:var(--display);font-size:clamp(21px,2vw,25px)}
+.services li small{font-size:14px;color:var(--accent-deep);text-align:right}
+.photo{position:relative}
+.photo img{width:100%;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+
+/* Galería masonry como la de arrebolweddings.com (1, 2 o 3 columnas; vertical 4:5, horizontal 3:2; sin pies de foto) */
+.weddings{background:var(--card)}
+.m-head{text-align:center;margin:0 auto clamp(40px,5vw,56px);max-width:760px}
+.m-head .lead{margin:20px auto 0}
+.masonry{columns:3;column-gap:16px}
+.masonry.js{columns:auto;display:flex;gap:16px;align-items:flex-start}
+.m-col{flex:1;display:flex;flex-direction:column;gap:16px;min-width:0}
+.m-item{margin:0 0 16px;break-inside:avoid;background:var(--ph);border-radius:var(--radius);overflow:hidden}
+.masonry.js .m-item{margin:0}
+.m-item img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.m-item.v img{aspect-ratio:4/5}
+.m-more{text-align:center;margin-top:clamp(40px,5vw,56px)}
+/* Entrada como FadeIn de arrebolweddings.com: opacidad de 0 a 1 en 700 ms, una sola vez, 50 ms de retraso por foto */
+.masonry.fade .m-item{opacity:0;transition:opacity .7s ease;background:transparent}
+.masonry.fade .m-item.in{opacity:1}
+
+/* Tarjetas de espacios */
+.cards{display:grid;grid-template-columns:repeat(var(--cols,3),1fr);gap:clamp(20px,3vw,40px);margin-top:clamp(40px,5vw,64px)}
+.card img{aspect-ratio:4/3;width:100%;object-fit:cover;border-radius:var(--radius);box-shadow:var(--shadow)}
+.card h3{font-size:clamp(24px,2.4vw,30px);margin-top:20px}
+.card p{color:var(--soft);font-size:16px;margin-top:8px}
+.card a{text-decoration:none;border-bottom:1px solid var(--line)}
+.card a:hover{border-bottom-color:var(--ink)}
+.also{margin-top:clamp(32px,4vw,48px);padding-top:22px;border-top:1px solid var(--line);color:var(--soft);font-size:16px;max-width:80ch}
+.also b{font-weight:600;color:var(--ink)}
+
+/* Lista de amenidades y mapa */
+.amen{list-style:none;margin:clamp(36px,4vw,56px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);column-gap:clamp(24px,4vw,56px);border-top:1px solid var(--line)}
+.amen li{padding:16px 0;border-bottom:1px solid var(--line);font-size:17px}
+.amen li small{display:block;color:var(--soft);font-size:14px;line-height:1.5;margin-top:2px}
+.place{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,72px);margin-top:clamp(48px,6vw,80px);align-items:start}
+.place address{font-style:normal;color:var(--soft);line-height:1.8}
+.place address a{text-decoration:none;border-bottom:1px solid var(--line)}
+.place address a:hover{border-bottom-color:var(--ink)}
+.place h3{font-size:clamp(26px,2.6vw,34px);margin-bottom:12px}
+
+/* Pasos */
+.steps{list-style:none;margin:clamp(40px,5vw,64px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink)}
+.steps li{padding:28px clamp(16px,2vw,28px) 0 0}
+.steps li+li{padding-left:clamp(16px,2vw,28px);border-left:1px solid var(--line)}
+.steps i{font-style:normal;font-size:13px;color:var(--accent-deep);letter-spacing:.06em}
+.steps h3{font-size:clamp(26px,2.4vw,32px);margin:10px 0 12px}
+.steps p{color:var(--soft);font-size:16px}
+.chips{list-style:none;margin:30px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:15px;color:var(--soft)}
+
+/* Cierre */
+.closing{background:var(--night);color:var(--night-ink)}
+.closing .h2{max-width:14ch}
+.closing .lead{color:var(--night-soft)}
+.closing .actions{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.closing .btn.solid{background:var(--night-ink);color:var(--night);border-color:var(--night-ink)}
+.closing .btn.solid:hover{background:transparent;color:var(--night-ink)}
+.closing .note{margin-top:22px;font-size:14px;color:var(--night-muted)}
+.closing .note a{color:inherit}
+.closing img{aspect-ratio:4/5;width:100%;object-fit:cover;border-radius:var(--radius)}
+
+/* Pie */
+.foot{background:var(--night);color:var(--night-soft);font-size:14px;border-top:1px solid rgba(255,255,255,.14);padding-bottom:72px}
+.foot .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr 1fr;gap:32px;padding-top:56px;padding-bottom:40px}
+.foot img{height:var(--foot-logo-h);width:auto}
+.foot .word{font-family:var(--display);font-size:26px;color:var(--night-ink);line-height:1.1}
+.foot .word small{display:block;font-family:var(--body);font-size:11px;letter-spacing:.16em;text-transform:uppercase;margin-top:6px;color:var(--night-soft)}
+.foot h4{font-family:var(--body);font-weight:600;font-size:13px;letter-spacing:.06em;color:var(--night-ink);margin:0 0 12px}
+.foot a{text-decoration:none}
+.foot a:hover{color:#fff;text-decoration:underline}
+.foot p+p{margin-top:4px}
+.foot .legal{grid-column:1 / -1;display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid rgba(255,255,255,.14);padding-top:22px;font-size:13px}
+
+/* WhatsApp flotante */
+.wa{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:max(18px,env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:10px;background:var(--ink);color:var(--paper);text-decoration:none;font-size:14px;font-weight:600;padding:0 18px;min-height:48px;border-radius:var(--radius-pill);box-shadow:0 8px 24px rgba(0,0,0,.2)}
+.wa svg{width:20px;height:20px;fill:currentColor}
+
+@media (max-width:1023px){
+  .masonry{columns:2}
+  .nav .links{display:none}
+  .menu{display:block;position:relative}
+  .menu summary{list-style:none;cursor:pointer;min-height:44px;display:flex;align-items:center;font-size:14px;letter-spacing:.04em}
+  .menu summary::-webkit-details-marker{display:none}
+  .menu nav{position:absolute;right:0;top:52px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:10px 22px;display:flex;flex-direction:column;min-width:210px}
+  .menu nav a{text-decoration:none;padding:12px 0;border-bottom:1px solid var(--line)}
+  .menu nav a:last-child{border-bottom:0}
+  .split,.split.rev{grid-template-columns:1fr}
+  .split.rev .photo{order:2}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .steps li:nth-child(3){padding-left:0;border-left:0}
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .amen{grid-template-columns:repeat(2,1fr)}
+  .foot .wrap{grid-template-columns:1fr 1fr}
+}
+@media (max-width:720px){
+  .masonry{columns:1}
+  .top .wrap{height:72px}
+  .logo img{height:calc(var(--logo-h) * .85)}
+  .nav{gap:10px}
+  .nav .btn{display:none}
+  .hero{min-height:calc(88svh - 72px)}
+  .hero::after{background:linear-gradient(to top, rgba(var(--shade),.84) 0%, rgba(var(--shade),.56) 55%, rgba(var(--shade),.2) 85%)}
+  .facts ul{grid-template-columns:1fr}
+  .facts li+li{border-left:0;border-top:1px solid var(--line);padding-left:0}
+  .facts li{padding:20px 0}
+  .strip{font-size:12px;line-height:1.5;padding:8px var(--pad)}
+  .strip .long{display:none}
+  .cards{grid-template-columns:1fr}
+  .amen{grid-template-columns:1fr}
+  .place{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr}
+  .steps li,.steps li+li{padding:24px 0 0;border-left:0}
+  .steps li+li{border-top:1px solid var(--line);margin-top:8px}
+  .services li{flex-direction:column;gap:2px}
+  .services li small{text-align:left}
+  .foot .wrap{grid-template-columns:1fr}
+  .wa span{display:none}
+  .wa{padding:0 14px}
+}
+@media (prefers-reduced-motion:reduce){
+  .hero img,.hero h1,.hero p,.hero .actions{animation:none;opacity:1;transform:none}
+  html{scroll-behavior:auto}
+  .masonry.fade .m-item{opacity:1;transition:none}
+}
+
+</style>
+</head>
+<body>
+
+<div class="strip">
+  <span data-en="Homepage proposal for PiedraViva&lt;span class=&#x27;long&#x27;&gt; Tepoztlán&lt;/span&gt;, prepared by">Propuesta de página de inicio para PiedraViva<span class="long"> Tepoztlán</span>, preparada por</span>
+  <a href="https://arrebolweddings.com/" target="_blank" rel="noopener">Arrebol Weddings</a>
+</div>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="PiedraViva, inicio"><img src="img/logo_dark.png" alt="PiedraViva" width="231" height="34"></a>
+    <div class="nav">
+      <a class="links" href="#bodas" data-en="Weddings">Bodas</a>
+      <a class="links" href="https://piedravivatepoztlan.mx/alojamiento" target="_blank" rel="noopener" data-en="Rooms">Alojamiento</a>
+      <a class="links" href="#experiencias" data-en="Experiences">Experiencias</a>
+      <a class="links" href="#contacto" data-en="Contact">Contacto</a>
+      <div class="lang" role="group" aria-label="Idioma">
+        <button type="button" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <a class="btn" href="#contacto" data-en="Get a quote">Cotizar mi boda</a>
+      <details class="menu">
+        <summary data-en="Menu">Menú</summary>
+        <nav aria-label="Menú">
+          <a href="#bodas" data-en="Weddings">Bodas</a>
+      <a href="https://piedravivatepoztlan.mx/alojamiento" target="_blank" rel="noopener" data-en="Rooms">Alojamiento</a>
+      <a href="#experiencias" data-en="Experiences">Experiencias</a>
+      <a href="#contacto" data-en="Contact">Contacto</a>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+
+<section class="hero" style="padding:0">
+  <img src="img/hero.webp" alt="Ceremonia de boda en el jardín de PiedraViva, con el cerro del Tepozteco al fondo" width="1920" height="1080" fetchpriority="high">
+  <div class="wrap">
+    <h1 data-en="Your wedding facing the Tepozteco">Su boda frente al Tepozteco</h1>
+    <p data-en="A botanical garden and a boutique hotel with a spa, a few minutes from the center of Tepoztlán.">Un jardín botánico y un hotel boutique con spa, a pocos minutos del centro de Tepoztlán.</p>
+    <div class="actions">
+      <a class="btn solid" href="#contacto" data-en="Get a quote">Cotizar mi boda</a>
+      <a class="btn light" href="#bodas" data-en="See the weddings">Ver las bodas</a>
+    </div>
+  </div>
+</section>
+
+<div class="facts">
+  <div class="wrap">
+    <ul>
+      <li><b data-en="Tepoztlán">Tepoztlán</b><span data-en="Morelos, minutes from the town center">Morelos, a pocos minutos del centro</span></li><li><b data-en="Boutique hotel">Hotel boutique</b><span data-en="with rooms, a restaurant and a temazcal spa">con habitaciones, restaurante y spa-temazcal</span></li><li><b data-en="Botanical garden">Jardín botánico</b><span data-en="facing Tepozteco mountain">con vista al cerro del Tepozteco</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="nosotros">
+  <div class="wrap split">
+    <div>
+      <h2 class="h2" data-en="An oasis at the foot of the Tepozteco">Un oasis a las faldas del Tepozteco</h2>
+      <p class="lead" data-en="PiedraViva is a boutique hotel with a temazcal spa and a destination wedding garden facing the mountain.">PiedraViva es un hotel boutique con spa-temazcal y un jardín de bodas destino frente al cerro.</p>
+      <div class="body">
+        <p data-en="Picture walking through a botanical garden, saying your vows with the Tepozteco as the first witness and celebrating under the stars.">Imaginen caminar por un jardín botánico, decir sus votos con el Tepozteco como primer testigo y celebrar con las estrellas de fondo.</p><p data-en="The hotel has rooms, a restaurant and a spa, so the wedding and your guests&#x27; stay happen in the same place.">El hotel tiene habitaciones, restaurante y spa, así que la boda y el hospedaje de sus invitados quedan en el mismo lugar.</p>
+      </div>
+      <ul class="services" aria-label="Lo que ofrece PiedraViva">
+        <li><span data-en="The ceremony">La ceremonia</span><small data-en="with the Tepozteco as the backdrop">con el cerro del Tepozteco de fondo</small></li><li><span data-en="The party">La fiesta</span><small data-en="in the garden, under the stars">en el jardín, bajo las estrellas</small></li><li><span data-en="The stay">El hospedaje</span><small data-en="rooms with large windows onto the garden">habitaciones con ventanales al jardín</small></li><li><span data-en="The table">La mesa</span><small data-en="restaurant in the hotel">restaurante en el hotel</small></li><li><span data-en="Event design">El diseño del evento</span><small data-en="the hotel team creates it with you">lo hace el equipo del hotel con ustedes</small></li>
+      </ul>
+    </div>
+    <div class="photo">
+      <img src="img/about.webp" alt="Habitaciones del hotel junto a la alberca al atardecer" width="800" height="1000" loading="lazy">
+    </div>
+  </div>
+</section>
+
+<section class="weddings" id="bodas">
+  <div class="wrap">
+    <header class="m-head">
+      <h2 class="h2" data-en="Weddings at PiedraViva.">Bodas en PiedraViva.</h2>
+      <p class="lead" data-en="Ceremonies facing the mountain, parties under the stars and corners of the hotel.">Ceremonias con vista al cerro, fiestas bajo las estrellas y rincones del hotel.</p>
+    </header>
+    <div class="masonry" id="masonry">
+      <figure class="m-item v"><img src="img/g01.webp" alt="Novios junto a un vocho negro bajo un techo de madera" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/g02.webp" alt="Los novios frente a una cascada en el valle de Tepoztlán" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item v"><img src="img/g03.webp" alt="La novia baila cerca de la cascada" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/g04.webp" alt="Cena de noche entre árboles y luces cálidas" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item v"><img src="img/g05.webp" alt="Ceremonia ante un muro de piedra" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/g06.webp" alt="Los novios caminan entre nopaleras y cactus" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item v"><img src="img/g07.webp" alt="Los novios avanzan por un pasillo blanco entre chispas" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/g08.webp" alt="Una amiga acomoda la cola del vestido de la novia sobre el pasto" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item v"><img src="img/g09.webp" alt="Patio del hotel iluminado de noche" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/g10.webp" alt="Alberca y habitaciones del hotel" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item v"><img src="img/g11.webp" alt="Restaurante con techo de madera y candiles" width="900" height="1125" loading="lazy"></figure>
+      <figure class="m-item"><img src="img/g12.webp" alt="Pérgola con mesas y plantas" width="1200" height="800" loading="lazy"></figure>
+      <figure class="m-item v"><img src="img/g13.webp" alt="Terraza con vista a las montañas" width="900" height="1125" loading="lazy"></figure>
+    </div>
+    <div class="m-more"><a class="btn" href="https://piedravivatepoztlan.mx/bodas" target="_blank" rel="noopener" data-en="See the weddings on their site">Ver las bodas en su sitio</a></div>
+  </div>
+</section>
+
+<section id="experiencias" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="split" style="align-items:end">
+      <h2 class="h2" data-en="More than a wedding garden">Más que un jardín de bodas</h2>
+      <p class="lead" style="margin-top:0" data-en="The hotel has rooms, a restaurant, a spa and a temazcal, so the whole wedding weekend can happen in one place.">El hotel tiene habitaciones, restaurante, spa y temazcal, así que el fin de semana de boda puede pasar completo en un solo lugar.</p>
+    </div>
+    <div class="cards" style="--cols:4">
+      <article class="card"><img src="img/c1.webp" alt="Habitación con ventanales y cama king size" width="800" height="600" loading="lazy"><h3 data-en="Rooms">Alojamiento</h3><p data-en="Rooms with large windows onto the local flora and rustic details.">Habitaciones con ventanales que se asoman a la flora local y detalles rústicos.</p><p><a href="https://piedravivatepoztlan.mx/alojamiento" target="_blank" rel="noopener" data-en="See more">Ver más</a></p></article><article class="card"><img src="img/c2.webp" alt="Barra del restaurante con un cóctel" width="800" height="600" loading="lazy"><h3 data-en="Restaurant">Restaurante</h3><p data-en="Health and nature come to the table, with a bar on site.">La salud y la naturaleza llegan a la mesa, con bar en el mismo lugar.</p><p><a href="https://piedravivatepoztlan.mx/gastronomia" target="_blank" rel="noopener" data-en="See more">Ver más</a></p></article><article class="card"><img src="img/c3.webp" alt="Temazcal de piedra en el jardín" width="800" height="600" loading="lazy"><h3 data-en="Spa and temazcal">Spa y temazcal</h3><p data-en="A spa to unwind and reconnect, with a ceremonial temazcal.">Un spa para relajarse y reconectar, con temazcal ceremonial.</p><p><a href="https://piedravivatepoztlan.mx/spa" target="_blank" rel="noopener" data-en="See more">Ver más</a></p></article><article class="card"><img src="img/c4.webp" alt="Fiesta nocturna con humo y luces" width="800" height="600" loading="lazy"><h3 data-en="Events">Eventos</h3><p data-en="Versatile spaces in nature, for all kinds of gatherings.">Espacios versátiles entre la naturaleza, para reuniones de todo tipo.</p><p><a href="https://piedravivatepoztlan.mx/experiencias" target="_blank" rel="noopener" data-en="See more">Ver más</a></p></article>
+    </div>
+  </div>
+</section>
+
+<section id="ubicacion">
+  <div class="wrap">
+    <div class="place" style="margin-top:0">
+      <div>
+        <h3 data-en="How to get here">Cómo llegar</h3>
+        <address>
+          <span data-en="PiedraViva is a few minutes from the center of the magical town of Tepoztlán.">PiedraViva está a pocos minutos del centro del pueblo mágico de Tepoztlán.</span><br>
+          <a href="https://maps.app.goo.gl/Mq9ZqZ9fep7pGCoM9" target="_blank" rel="noopener">Tepoztlán - Ocotitlán 4, 62525 Tepoztlán, Morelos</a>
+        </address>
+      </div>
+      <div>
+        <h3 data-en="Opening hours">Horario de atención</h3>
+        <address>
+          <span data-en="Monday to Sunday, 9:00 am to 8:00 pm">Lunes a domingo, de 9:00 a 20:00 h</span><br>
+          <a href="tel:+525541902039">+52 55 4190 2039</a> · <a href="mailto:piedraviva.tepoztlan@gmail.com">piedraviva.tepoztlan@gmail.com</a>
+        </address>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="closing" id="contacto">
+  <div class="wrap split rev">
+    <div>
+      <h2 class="h2" data-en="Tell us about your wedding">Cuéntennos de su boda</h2>
+      <p class="lead" data-en="The date, how many guests and how you picture the day. We will reply to set up a visit to the garden.">La fecha, cuántos invitados y cómo imaginan el día. Les respondemos para agendar una visita al jardín.</p>
+      <div class="actions">
+        <a class="btn solid" href="https://wa.me/525541902039" target="_blank" rel="noopener" data-en="WhatsApp">WhatsApp</a><a class="btn light" href="tel:+525541902039" data-en="Call">Llamar</a><a class="btn light" href="mailto:piedraviva.tepoztlan@gmail.com" data-en="Email us">Escribir por correo</a>
+      </div>
+      <p class="note" data-en="We are available Monday to Sunday, 9:00 am to 8:00 pm.">Atendemos de lunes a domingo, de 9:00 a 20:00 h.</p>
+    </div>
+    <div class="photo">
+      <img src="img/g14.webp" alt="Los novios junto a un muro de madera en PiedraViva" width="900" height="1125" loading="lazy">
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <div><img src="img/logo_light.png" alt="PiedraViva" width="244" height="36" loading="lazy"><p style="margin-top:16px" data-en="Boutique hotel and wedding garden in Tepoztlán.">Hotel boutique y jardín de bodas en Tepoztlán.</p></div>
+    <div><h4 data-en="Contact">Contacto</h4><p><a href="tel:+525541902039">+52 55 4190 2039</a></p><p><a href="mailto:piedraviva.tepoztlan@gmail.com">piedraviva.tepoztlan@gmail.com</a></p><p data-en="Monday to Sunday, 9:00 am to 8:00 pm">Lunes a domingo, 9:00 a 20:00 h</p></div>
+    <div><h4 data-en="Address">Dirección</h4><p><a href="https://maps.app.goo.gl/Mq9ZqZ9fep7pGCoM9" target="_blank" rel="noopener">Tepoztlán - Ocotitlán 4<br>62525 Tepoztlán, Morelos</a></p></div>
+    <div><h4 data-en="Follow us">Síguenos</h4><p><a href="https://www.instagram.com/piedraviva.tepoztlan/" target="_blank" rel="noopener">Instagram</a></p><p><a href="https://www.facebook.com/piedravivatepoztlan/" target="_blank" rel="noopener">Facebook</a></p></div>
+    <div class="legal">
+      <span>© 2026 PiedraViva Tepoztlán</span>
+      <span>Sitio actual: <a href="https://piedravivatepoztlan.mx/" target="_blank" rel="noopener">piedravivatepoztlan.mx</a></span>
+    </div>
+  </div>
+</footer>
+
+<a class="wa" href="https://wa.me/525541902039" target="_blank" rel="noopener" aria-label="WhatsApp PiedraViva">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38a9.9 9.9 0 0 0 4.74 1.21h.01c5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.82 9.82 0 0 0 12.04 2Zm5.8 14.06c-.24.68-1.42 1.3-1.95 1.34-.5.05-.97.23-3.27-.68-2.77-1.09-4.52-3.92-4.66-4.1-.13-.18-1.11-1.48-1.11-2.82 0-1.34.7-2 .95-2.27.25-.27.54-.34.72-.34h.52c.17 0 .39-.06.61.47.24.56.79 1.92.86 2.06.07.14.11.3.02.48-.09.18-.14.3-.27.46-.14.16-.29.36-.41.48-.14.14-.28.28-.12.56.16.27.72 1.18 1.54 1.91 1.06.94 1.95 1.24 2.23 1.37.27.14.43.11.59-.07.16-.18.68-.79.86-1.07.18-.27.36-.23.61-.14.25.09 1.58.75 1.86.88.27.14.45.2.52.32.07.11.07.66-.17 1.34Z"/></svg>
+  <span data-en="Message us">Escríbenos</span>
+</a>
+
+<script>
+(function(){
+  // Cambio de idioma ES/EN: guarda el texto en español y lo intercambia con data-en.
+  var nodes = document.querySelectorAll('[data-en]');
+  nodes.forEach(function(n){ n.dataset.es = n.innerHTML; });
+  function setLang(l){
+    nodes.forEach(function(n){ n.innerHTML = l === 'en' ? n.dataset.en : n.dataset.es; });
+    document.documentElement.lang = l === 'en' ? 'en' : 'es-MX';
+    document.querySelectorAll('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lang === l)); });
+  }
+  document.querySelectorAll('.lang button').forEach(function(b){ b.addEventListener('click', function(){ setLang(b.dataset.lang); }); });
+  // Galería masonry: reparte las fotos en la columna más corta, como GalleryPreview de arrebolweddings.com.
+  var box = document.getElementById('masonry');
+  var items = Array.prototype.slice.call(box.querySelectorAll('.m-item'));
+  var current = 0;
+  function layout(){
+    var w = innerWidth, n = w < 768 ? 1 : (w < 1024 ? 2 : 3);
+    if (n === current) return; current = n;
+    box.classList.add('js'); box.innerHTML = '';
+    var cols = [], heights = [];
+    for (var i = 0; i < n; i++){ var c = document.createElement('div'); c.className = 'm-col'; box.appendChild(c); cols.push(c); heights.push(0); }
+    items.forEach(function(it){
+      var k = heights.indexOf(Math.min.apply(null, heights));
+      cols[k].appendChild(it); heights[k] += it.classList.contains('v') ? 1.25 : 0.667; // alto real: 4:5 y 3:2
+    });
+  }
+  layout(); addEventListener('resize', layout);
+  // Aparición al entrar en pantalla (threshold 0.1, una sola vez), como FadeIn de arrebolweddings.com.
+  if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    box.classList.add('fade');
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        io.unobserve(e.target);
+        // Como en arrebolweddings.com, el fade arranca con la foto ya descargada (no sobre el cuadro vacío).
+        var fig = e.target, img = fig.querySelector('img');
+        var show = function(){ fig.classList.add('in'); };
+        if (img.complete && img.naturalWidth) show();
+        else { img.addEventListener('load', show, {once:true}); img.addEventListener('error', show, {once:true}); }
+      });
+    }, {threshold:0.1});
+    items.forEach(function(it, i){ it.style.transitionDelay = (i * 50) + 'ms'; io.observe(it); });
+  }
+  // Línea bajo el encabezado al hacer scroll.
+  var top = document.getElementById('top');
+  addEventListener('scroll', function(){ top.classList.toggle('scrolled', scrollY > 8); }, {passive:true});
+  // Cerrar el menú móvil al elegir una opción.
+  document.querySelectorAll('.menu nav a').forEach(function(a){ a.addEventListener('click', function(){ a.closest('details').open = false; }); });
+})();
+</script>
+</body>
+</html>
